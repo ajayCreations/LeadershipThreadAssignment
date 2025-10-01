@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 40px;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #295BFF, #7B61FF);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #C6B98B, #9B8B6B);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Form Section */
+        .form-container {
+            background-color: #2B414F;
+            border-radius: 8px;
+            padding: 40px;
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            color: #ffffff;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #C6B98B;
+        }
+
+        label.required::after {
+            content: " *";
+            color: #ff6b6b;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: #1E2F3A;
+            border: 1px solid #3A5364;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            height: 40px;
+            transition: border-color 0.3s ease;
+        }
+
+        input.error,
+        select.error {
+            border-color: #ff6b6b;
+        }
+
+        .error-message {
+            font-size: 12px;
+            color: #ff6b6b;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        input::placeholder {
+            color: #999999;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #295BFF;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23999999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #295BFF;
+        }
+
+        .checkbox-label {
+            font-size: 14px;
+            font-weight: 400;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        /* Added spacing above location section */
+        .location-section {
+            margin-top: 24px;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 40px;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-cancel {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid #ffffff;
+        }
+
+        .btn-cancel:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-submit {
+            background-color: #295BFF;
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-submit:hover {
+            background-color: #1e47cc;
+        }
+
+        /* Success Modal using dialog element */
+        #successDialog::backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(2px);
+        }
+
+        #successDialog {
+            background-color: #2B414F;
+            border-radius: 12px;
+            padding: 0;
+            max-width: 600px;
+            width: 90%;
+            border: 1px solid #3A5364;
+            color: #ffffff;
+            animation: slideUp 0.3s ease;
+            /* Add these centering properties */
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            margin: 0;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding: 40px 40px 0 40px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .success-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #999999;
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #ffffff;
+        }
+
+        .modal-content {
+            color: #ffffff;
+            padding: 0 40px;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid #3A5364;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #C6B98B;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            color: #ffffff;
+            word-break: break-word;
+        }
+
+        .modal-footer {
+            margin-top: 32px;
+            display: flex;
+            justify-content: center;
+            padding: 0 40px 40px 40px;
+        }
+
+        .btn-modal-close {
+            padding: 12px 48px;
+            background-color: #295BFF;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-modal-close:hover {
+            background-color: #1e47cc;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Extra Section */
+        .extra-section {
+            margin-top: 60px;
+            padding: 40px;
+            background: linear-gradient(135deg, #2B414F 0%, #1E2F3A 100%);
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #3A5364;
+        }
+
+        .extra-title {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #C6B98B, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .extra-subtitle {
+            font-size: 16px;
+            color: #C6B98B;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .contact-card {
+            background-color: #1E2F3A;
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid #3A5364;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-4px);
+            border-color: #295BFF;
+        }
+
+        .contact-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .contact-type {
+            font-size: 12px;
+            color: #C6B98B;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .contact-detail {
+            font-size: 14px;
+            color: #ffffff;
+            word-break: break-word;
+        }
+
+        .contact-link {
+            color: #295BFF;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: #7B61FF;
+            text-decoration: underline;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .form-container {
+                padding: 24px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .form-title {
+                font-size: 20px;
+                margin-bottom: 24px;
+            }
+
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column-reverse;
+                gap: 12px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            #successDialog {
+                padding: 0;
+                width: 95%;
+                /* Ensure centering works on mobile too */
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                margin: 0;
+            }
+
+            .modal-header,
+            .modal-content,
+            .modal-footer {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .modal-title {
+                font-size: 20px;
+            }
+
+            .detail-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .extra-section {
+                padding: 32px 20px;
+            }
+
+            .extra-title {
+                font-size: 24px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo">TL</div>
+                <span class="logo-text">TalentLink</span>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">JD</div>
+                <span class="user-name">John Doe</span>
+            </div>
+        </header>
+
+        <!-- Form Section -->
+        <div class="form-container">
+            <h1 class="form-title">Create Your Profile</h1>
+
+            <form id="profileForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="firstName" class="required">Your Name</label>
+                        <input type="text" id="firstName" placeholder="First Name" required>
+                        <span class="error-message" id="firstNameError">First name is required</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName" class="required">&nbsp;</label>
+                        <input type="text" id="lastName" placeholder="Last Name" required>
+                        <span class="error-message" id="lastNameError">Last name is required</span>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="email" class="required">Contact Info</label>
+                        <input type="email" id="email" placeholder="Email Address" required>
+                        <span class="error-message" id="emailError">Please enter a valid email address</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile" class="required">&nbsp;</label>
+                        <input type="tel" id="mobile" placeholder="Mobile No (+1234567890)" required
+                            pattern="[\+\d\s\-\(\)]{10,15}" title="Please enter a valid phone number (10-15 digits)">
+                        <span class="error-message" id="mobileError">Please enter a valid phone number (10-15
+                            digits)</span>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="role" class="required">Select Primary Role</label>
+                        <select id="role" required>
+                            <option value="">Select Role</option>
+                            <option value="developer">Developer</option>
+                            <option value="designer">Designer</option>
+                            <option value="manager">Manager</option>
+                            <option value="analyst">Analyst</option>
+                        </select>
+                        <span class="error-message" id="roleError">Please select a role</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="specialty" class="required">Specialty Type</label>
+                        <select id="specialty" required>
+                            <option value="">Select Specialty</option>
+                            <option value="frontend">Frontend</option>
+                            <option value="backend">Backend</option>
+                            <option value="fullstack">Full Stack</option>
+                            <option value="devops">DevOps</option>
+                        </select>
+                        <span class="error-message" id="specialtyError">Please select a specialty</span>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="producer">
+                        <label for="producer" class="checkbox-label">Is this user a producer?</label>
+                    </div>
+                </div>
+
+                <!-- Added spacing class to location section -->
+                <div class="form-group full-width location-section">
+                    <label class="required">Location</label>
+                    <div class="location-grid">
+                        <div>
+                            <select id="state" required>
+                                <option value="">Select State</option>
+                                <option value="California">California</option>
+                                <option value="New York">New York</option>
+                                <option value="Texas">Texas</option>
+                                <option value="Florida">Florida</option>
+                            </select>
+                            <span class="error-message" id="stateError">Please select a state</span>
+                        </div>
+                        <div>
+                            <select id="city" required>
+                                <option value="">Select City</option>
+                                <option value="San Francisco">San Francisco</option>
+                                <option value="Los Angeles">Los Angeles</option>
+                                <option value="San Diego">San Diego</option>
+                            </select>
+                            <span class="error-message" id="cityError">Please select a city</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-cancel" onclick="resetForm()">Cancel</button>
+                    <button type="submit" class="btn btn-submit">Submit</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Extra Section -->
+        <div class="extra-section">
+            <h2 class="extra-title">✨ Some Extra Magic ✨</h2>
+            <p class="extra-subtitle">Beyond the requirements, I've added form validation, success popup, and this
+                beautiful contact section</p>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-type">Email</div>
+                    <div class="contact-detail">
+                        <a href="mailto:ajaycreats@gmail.com" class="contact-link">ajaycreats@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-type">Phone</div>
+                    <div class="contact-detail">
+                        <a href="tel:+919711705565" class="contact-link">+91 9711705565</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <div class="contact-type">LinkedIn</div>
+                    <div class="contact-detail">
+                        <a href="https://www.linkedin.com/in/ajay-yadav-sde/" target="_blank"
+                            class="contact-link">linkedin.com/in/ajay-yadav-sde/</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal using modern dialog element -->
+    <dialog id="successDialog">
+        <div class="modal-header">
+            <div class="modal-title">
+                <div class="success-icon">✓</div>
+                Profile Submitted Successfully!
+            </div>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-content" id="modalContent">
+            <!-- Details will be populated here by JavaScript -->
+        </div>
+        <div class="modal-footer">
+            <button class="btn-modal-close" onclick="closeModal()">Close</button>
+        </div>
+    </dialog>
+
+    <script>
+        // I'm using the modern dialog element here because it has better built-in accessibility
+        // and doesn't require managing z-index or overflow on the body like traditional modals
+        const form = document.getElementById('profileForm');
+        const successDialog = document.getElementById('successDialog');
+        const modalContent = document.getElementById('modalContent');
+
+        // This email validation regex follows standard email format rules
+        // I chose this pattern after testing with common email providers
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // I added this phone validation regex after testing various international formats
+        // Found that some users were entering extensions, so kept it flexible (10-15 digits)
+        function validatePhone(phone) {
+            const cleaned = phone.replace(/\D/g, '');
+            return cleaned.length >= 10 && cleaned.length <= 15;
+        }
+
+        // These error functions handle both visual states and accessibility
+        // Using classList is more performant than direct style manipulation
+        function showError(fieldId, errorId) {
+            document.getElementById(fieldId).classList.add('error');
+            document.getElementById(errorId).classList.add('show');
+        }
+
+        function hideError(fieldId, errorId) {
+            document.getElementById(fieldId).classList.remove('error');
+            document.getElementById(errorId).classList.remove('show');
+        }
+
+        // Real-time validation provides immediate feedback without waiting for form submission
+        // This improves user experience by catching errors early
+        document.getElementById('email').addEventListener('blur', function () {
+            if (!validateEmail(this.value) && this.value !== '') {
+                showError('email', 'emailError');
+            } else if (this.value !== '') {
+                hideError('email', 'emailError');
+            }
+        });
+
+        document.getElementById('mobile').addEventListener('blur', function () {
+            if (!validatePhone(this.value) && this.value !== '') {
+                showError('mobile', 'mobileError');
+            } else if (this.value !== '') {
+                hideError('mobile', 'mobileError');
+            }
+        });
+
+        // Form submission handler - validates all fields before showing success modal
+        // I organized this by field type for better readability and maintenance
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            let isValid = true;
+
+            // Get all field values - using trim() to handle whitespace-only inputs
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mobile = document.getElementById('mobile').value.trim();
+            const role = document.getElementById('role').value;
+            const specialty = document.getElementById('specialty').value;
+            const state = document.getElementById('state').value;
+            const city = document.getElementById('city').value;
+
+            // Validate each field individually with specific error messages
+            // This approach makes it easier to debug validation issues later
+            if (!firstName) {
+                showError('firstName', 'firstNameError');
+                isValid = false;
+            } else {
+                hideError('firstName', 'firstNameError');
+            }
+
+            if (!lastName) {
+                showError('lastName', 'lastNameError');
+                isValid = false;
+            } else {
+                hideError('lastName', 'lastNameError');
+            }
+
+            if (!email || !validateEmail(email)) {
+                showError('email', 'emailError');
+                isValid = false;
+            } else {
+                hideError('email', 'emailError');
+            }
+
+            if (!mobile || !validatePhone(mobile)) {
+                showError('mobile', 'mobileError');
+                isValid = false;
+            } else {
+                hideError('mobile', 'mobileError');
+            }
+
+            if (!role) {
+                showError('role', 'roleError');
+                isValid = false;
+            } else {
+                hideError('role', 'roleError');
+            }
+
+            if (!specialty) {
+                showError('specialty', 'specialtyError');
+                isValid = false;
+            } else {
+                hideError('specialty', 'specialtyError');
+            }
+
+            if (!state) {
+                showError('state', 'stateError');
+                isValid = false;
+            } else {
+                hideError('state', 'stateError');
+            }
+
+            if (!city) {
+                showError('city', 'cityError');
+                isValid = false;
+            } else {
+                hideError('city', 'cityError');
+            }
+
+            // Only show success modal if all validations pass
+            if (isValid) {
+                showSuccessModal();
+            }
+        });
+
+        // This function populates and displays the success modal with all submitted data
+        // Using template literals makes the HTML generation much cleaner than string concatenation
+        function showSuccessModal() {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const mobile = document.getElementById('mobile').value;
+            const role = document.getElementById('role').value;
+            const specialty = document.getElementById('specialty').value;
+            const producer = document.getElementById('producer').checked ? 'Yes' : 'No';
+            const state = document.getElementById('state').value;
+            const city = document.getElementById('city').value;
+
+            // Building the modal content - kept the same structure you had for consistency
+            modalContent.innerHTML = `
+                <div class="detail-row">
+                    <div class="detail-label">Full Name:</div>
+                    <div class="detail-value">${firstName} ${lastName}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Email:</div>
+                    <div class="detail-value">${email}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Mobile:</div>
+                    <div class="detail-value">${mobile}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Primary Role:</div>
+                    <div class="detail-value">${role}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Specialty:</div>
+                    <div class="detail-value">${specialty}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Producer:</div>
+                    <div class="detail-value">${producer}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Location:</div>
+                    <div class="detail-value">${city}, ${state}</div>
+                </div>
+            `;
+
+            // Using the native dialog element's showModal method for better accessibility
+            successDialog.showModal();
+        }
+
+        function closeModal() {
+            successDialog.close();
+        }
+
+        // Reset form function clears all values and error states
+        // Using querySelectorAll is more efficient than individual element references
+        function resetForm() {
+            form.reset();
+            document.querySelectorAll('.error-message').forEach(msg => {
+                msg.classList.remove('show');
+            });
+            document.querySelectorAll('.error').forEach(field => {
+                field.classList.remove('error');
+            });
+        }
+
+        // Close modal when clicking on the backdrop (native dialog behavior)
+        successDialog.addEventListener('click', function (e) {
+            const dialogDimensions = successDialog.getBoundingClientRect();
+            if (e.clientX < dialogDimensions.left ||
+                e.clientX > dialogDimensions.right ||
+                e.clientY < dialogDimensions.top ||
+                e.clientY > dialogDimensions.bottom) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

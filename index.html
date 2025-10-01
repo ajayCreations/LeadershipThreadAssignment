@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo">TL</div>
+                <span class="logo-text">TalentLink</span>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">JD</div>
+                <span class="user-name">John Doe</span>
+            </div>
+        </header>
+
+        <!-- Form Section -->
+        <div class="form-container">
+            <h1 class="form-title">Create Your Profile</h1>
+
+            <form id="profileForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="firstName" class="required">Your Name</label>
+                        <input type="text" id="firstName" placeholder="First Name" required>
+                        <span class="error-message" id="firstNameError">First name is required</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName" class="required">&nbsp;</label>
+                        <input type="text" id="lastName" placeholder="Last Name" required>
+                        <span class="error-message" id="lastNameError">Last name is required</span>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="email" class="required">Contact Info</label>
+                        <input type="email" id="email" placeholder="Email Address" required>
+                        <span class="error-message" id="emailError">Please enter a valid email address</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile" class="required">&nbsp;</label>
+                        <input type="tel" id="mobile" placeholder="Mobile No (+1234567890)" required
+                            pattern="[\+\d\s\-\(\)]{10,15}" title="Please enter a valid phone number (10-15 digits)">
+                        <span class="error-message" id="mobileError">Please enter a valid phone number (10-15
+                            digits)</span>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="role" class="required">Select Primary Role</label>
+                        <select id="role" required>
+                            <option value="">Select Role</option>
+                            <option value="developer">Developer</option>
+                            <option value="designer">Designer</option>
+                            <option value="manager">Manager</option>
+                            <option value="analyst">Analyst</option>
+                        </select>
+                        <span class="error-message" id="roleError">Please select a role</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="specialty" class="required">Specialty Type</label>
+                        <select id="specialty" required>
+                            <option value="">Select Specialty</option>
+                            <option value="frontend">Frontend</option>
+                            <option value="backend">Backend</option>
+                            <option value="fullstack">Full Stack</option>
+                            <option value="devops">DevOps</option>
+                        </select>
+                        <span class="error-message" id="specialtyError">Please select a specialty</span>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="producer">
+                        <label for="producer" class="checkbox-label">Is this user a producer?</label>
+                    </div>
+                </div>
+
+                <!-- Added spacing class to location section -->
+                <div class="form-group full-width location-section">
+                    <label class="required">Location</label>
+                    <div class="location-grid">
+                        <div>
+                            <select id="state" required>
+                                <option value="">Select State</option>
+                                <option value="California">California</option>
+                                <option value="New York">New York</option>
+                                <option value="Texas">Texas</option>
+                                <option value="Florida">Florida</option>
+                            </select>
+                            <span class="error-message" id="stateError">Please select a state</span>
+                        </div>
+                        <div>
+                            <select id="city" required>
+                                <option value="">Select City</option>
+                                <option value="San Francisco">San Francisco</option>
+                                <option value="Los Angeles">Los Angeles</option>
+                                <option value="San Diego">San Diego</option>
+                            </select>
+                            <span class="error-message" id="cityError">Please select a city</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-cancel" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-submit">Submit</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Extra Section -->
+        <div class="extra-section">
+            <h2 class="extra-title">✨ Some Extra Magic ✨</h2>
+            <p class="extra-subtitle">Beyond the requirements, I've added form validation, success popup, and this
+                beautiful contact section</p>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-type">Email</div>
+                    <div class="contact-detail">
+                        <a href="mailto:ajaycreats@gmail.com" class="contact-link">ajaycreats@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-type">Phone</div>
+                    <div class="contact-detail">
+                        <a href="tel:+919711705565" class="contact-link">+91 9711705565</a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <div class="contact-type">LinkedIn</div>
+                    <div class="contact-detail">
+                        <a href="https://www.linkedin.com/in/ajay-yadav-sde/" target="_blank"
+                            class="contact-link">linkedin.com/in/ajay-yadav-sde/</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal using modern dialog element -->
+    <dialog id="successDialog">
+        <div class="modal-header">
+            <div class="modal-title">
+                <div class="success-icon">✓</div>
+                Profile Submitted Successfully!
+            </div>
+            <button class="close-btn" id="closeModalBtn">&times;</button>
+        </div>
+        <div class="modal-content" id="modalContent">
+            <!-- Details will be populated here by JavaScript -->
+        </div>
+        <div class="modal-footer">
+            <button class="btn-modal-close" id="modalCloseBtn">Close</button>
+        </div>
+    </dialog>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

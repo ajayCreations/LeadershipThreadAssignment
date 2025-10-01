@@ -1,0 +1,78 @@
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 24px 20px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .form-container {
+        padding: 24px 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .form-title {
+        font-size: 20px;
+        margin-bottom: 24px;
+    }
+
+    .location-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .button-group {
+        flex-direction: column-reverse;
+        gap: 12px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    #successDialog {
+        padding: 0;
+        width: 95%;
+        /* Ensure centering works on mobile too */
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        margin: 0;
+    }
+
+    .modal-header,
+    .modal-content,
+    .modal-footer {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .modal-title {
+        font-size: 20px;
+    }
+
+    .detail-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .extra-section {
+        padding: 32px 20px;
+    }
+
+    .extra-title {
+        font-size: 24px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
